@@ -187,6 +187,15 @@ nav ul{gap:24px}
  footer{padding-top:34px}
 }
 
+
+/* image preview */
+.image-viewer{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.94);display:none;align-items:center;justify-content:center;padding:24px}
+.image-viewer.open{display:flex}
+.image-viewer img{display:block;max-width:min(94vw,1100px);max-height:86vh;object-fit:contain;border:1px solid var(--gold);box-shadow:0 12px 60px #000}
+.image-viewer .viewer-close{position:absolute;top:18px;right:20px;width:46px;height:46px;border:1px solid var(--gold);background:#090909;color:var(--gold2);font-size:30px;line-height:1;cursor:pointer}
+.card .im img{cursor:zoom-in}
+@media(max-width:600px){.image-viewer{padding:12px}.image-viewer img{max-width:96vw;max-height:82vh}}
+
 </style>
 </head>
 <body>
@@ -411,7 +420,18 @@ document.getElementById("san-grid").innerHTML=[
  card("Nigeria","View products","s-d",IMG_NI,"","Nigerian Sanitary Ware"),
  card("Geberit","View products","",'<span class="w1">GEBERIT</span>',"brandcard","Geberit"),
  card("Hansgrohe","View products","",'<span class="w2">hansgrohe</span>',"brandcard","Hansgrohe")].join("");
-document.addEventListener("click",e=>{const a=e.target.closest("[data-wa]");if(a){e.preventDefault();window.open(wa(a.dataset.wa),"_blank","noopener")}});
+
+const imageViewer=document.getElementById("image-viewer"),viewerImg=document.getElementById("image-viewer-img");
+const closeImageViewer=()=>{imageViewer.classList.remove("open");viewerImg.removeAttribute("src");document.body.style.overflow=""};
+imageViewer.querySelector(".viewer-close").addEventListener("click",closeImageViewer);
+imageViewer.addEventListener("click",e=>{if(e.target===imageViewer)closeImageViewer()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&imageViewer.classList.contains("open"))closeImageViewer()});
+document.addEventListener("click",e=>{
+ const image=e.target.closest(".card .im img");
+ if(image){e.preventDefault();e.stopPropagation();viewerImg.src=image.currentSrc||image.src;viewerImg.alt=image.alt||"Product image";imageViewer.classList.add("open");document.body.style.overflow="hidden";return}
+ const a=e.target.closest("[data-wa]");
+ if(a){e.preventDefault();window.open(wa(a.dataset.wa),"_blank","noopener")}
+});
 const mn=document.getElementById("mnav"),b=document.getElementById("burger");
 b.onclick=()=>{const o=mn.classList.toggle("open");b.setAttribute("aria-expanded",o)};
 mn.addEventListener("click",e=>{if(e.target.closest("a")){mn.classList.remove("open");b.setAttribute("aria-expanded",false)}});
@@ -420,5 +440,11 @@ document.getElementById("yr").textContent=new Date().getFullYear();
 </script>
 
 <script>(async()=>{try{const all={};for(let i=1;i<=10;i++){const p=String(i).padStart(2,"0");const r=await fetch("https://raw.githubusercontent.com/mhmdmoghnieh/Afrogeneraltradingltd/main/assets/image-data/part-"+p+".json");if(!r.ok)throw new Error("Image pack unavailable");Object.assign(all,await r.json());}document.querySelectorAll('img[src^="ASSET_REF_"]').forEach(img=>{const b=all[img.getAttribute("src")];if(b)img.src="data:image/jpeg;base64,"+b;});}catch(e){console.error("Catalogue images could not be loaded",e);}})();</script>
+
+<div class="image-viewer" id="image-viewer" role="dialog" aria-modal="true" aria-label="Product image preview">
+  <button class="viewer-close" type="button" aria-label="Close image preview">&times;</button>
+  <img id="image-viewer-img" alt="">
+</div>
+
 </body>
 </html>
