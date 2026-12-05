@@ -83,6 +83,8 @@ document.getElementById("gallery").innerHTML=images.map(item=>{
  const link="https://wa.me/"+whatsappNumber+"?text="+encodeURIComponent(message);
  return `<article class="card"><div class="image"><img alt="${item.name}" loading="lazy" src="${item.src}"></div><div class="caption"><h2>${item.name}</h2><span>AFRO</span><a class="ask" href="${link}" target="_blank" rel="noopener">Ask for price</a></div></article>`;
 }).join("");
+document.getElementById("gallery").addEventListener("click",event=>{const img=event.target.closest(".image img");if(img&&img.src){window.open(img.src,"_blank","noopener");}});
+document.getElementById("gallery").querySelectorAll(".image img").forEach(img=>{img.style.cursor="zoom-in";img.title="Tap to view full image";});
 document.getElementById("year").textContent=new Date().getFullYear();
 </script>
 <script>(async()=>{try{const all={};for(let i=1;i<=10;i++){const p=String(i).padStart(2,"0");const r=await fetch("https://raw.githubusercontent.com/mhmdmoghnieh/Afrogeneraltradingltd/main/assets/image-data/part-"+p+".json");if(!r.ok)throw new Error("Image pack unavailable");Object.assign(all,await r.json());}document.querySelectorAll('img[src^="ASSET_REF_"]').forEach(img=>{const b=all[img.getAttribute("src")];if(b)img.src="data:image/jpeg;base64,"+b;});}catch(e){console.error("Catalogue images could not be loaded",e);}})();</script>
