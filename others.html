@@ -26,9 +26,11 @@ h1{font:600 clamp(36px,6vw,56px)/1.05 var(--serif);margin:6px 0 8px}
 .card{min-width:0;border:1px solid #3a2f18;background:var(--panel)}
 .image{aspect-ratio:5/3.4;background:#111;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .image img{width:100%;height:100%;object-fit:contain;background:#111}
-.caption{padding:11px 13px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.caption{padding:11px 13px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .caption h2{font:600 18px/1.2 var(--serif);margin:0}
 .caption span{font-size:11px;color:var(--gold2)}
+.ask{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:40px;padding:9px 12px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#100b01;text-decoration:none;font:700 11px var(--sans);letter-spacing:.07em;text-transform:uppercase}
+.ask:hover{filter:brightness(1.08)}
 footer{border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-size:12px}
 @media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}}
 @media(min-width:1050px){.grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}}
@@ -75,7 +77,12 @@ const images=[
   {name:"Tile Design 28",src:"ASSET_REF_47"},
   {name:"Tile Design 29",src:"ASSET_REF_48"}
 ];
-document.getElementById("gallery").innerHTML=images.map(item=>`<article class="card"><div class="image"><img alt="${item.name}" loading="lazy" src="${item.src}"></div><div class="caption"><h2>${item.name}</h2><span>AFRO</span></div></article>`).join("");
+const whatsappNumber="2349032222555";
+document.getElementById("gallery").innerHTML=images.map(item=>{
+ const message="Hello AFRO GENERAL TRADING, I would like to ask for the price and availability of "+item.name+". Please share the price and details.";
+ const link="https://wa.me/"+whatsappNumber+"?text="+encodeURIComponent(message);
+ return `<article class="card"><div class="image"><img alt="${item.name}" loading="lazy" src="${item.src}"></div><div class="caption"><h2>${item.name}</h2><span>AFRO</span><a class="ask" href="${link}" target="_blank" rel="noopener">Ask for price</a></div></article>`;
+}).join("");
 document.getElementById("year").textContent=new Date().getFullYear();
 </script>
 <script>(async()=>{try{const all={};for(let i=1;i<=10;i++){const p=String(i).padStart(2,"0");const r=await fetch("https://raw.githubusercontent.com/mhmdmoghnieh/Afrogeneraltradingltd/main/assets/image-data/part-"+p+".json");if(!r.ok)throw new Error("Image pack unavailable");Object.assign(all,await r.json());}document.querySelectorAll('img[src^="ASSET_REF_"]').forEach(img=>{const b=all[img.getAttribute("src")];if(b)img.src="data:image/jpeg;base64,"+b;});}catch(e){console.error("Catalogue images could not be loaded",e);}})();</script>
