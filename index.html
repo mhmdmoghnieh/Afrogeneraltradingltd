@@ -188,6 +188,10 @@ nav ul{gap:24px}
 }
 
 .others-category-card{grid-column:1/-1;padding-bottom:14px}
+.others-toggle{width:100%;text-align:left;cursor:pointer;border:0;font:inherit;color:inherit}
+.others-toggle .cap:after{content:"＋";color:#c9a24a;margin-left:auto;font-size:20px}
+.others-toggle[aria-expanded="true"] .cap:after{content:"−"}
+.other-tile-grid[hidden]{display:none}
 .others-category-card>.im{display:none}
 .others-category-card>.cap{padding:16px 16px 12px}
 .other-tile-grid{grid-template-columns:repeat(2,minmax(0,1fr));padding:0 14px}
@@ -409,15 +413,25 @@ const otherTileImages=[
 const otherCategoryCard=[...document.querySelectorAll("#tile-grid .card")].find(a=>a.querySelector("h3")?.textContent.trim()==="Others");
 if(otherCategoryCard){
  const othersContainer=document.createElement("div");
- othersContainer.className=otherCategoryCard.className+" others-category-card";
- // Use a DIV wrapper, not an anchor: the gallery contains its own product links.
- // Nested anchors are invalid HTML and browsers move the tile links outside the Others card.
- othersContainer.innerHTML=otherCategoryCard.innerHTML;
+ othersContainer.className="others-category-card";
+ const toggle=document.createElement("button");
+ toggle.type="button";
+ toggle.className="card others-toggle";
+ toggle.setAttribute("aria-expanded","false");
+ toggle.innerHTML=otherCategoryCard.innerHTML;
  otherCategoryCard.replaceWith(othersContainer);
+ othersContainer.appendChild(toggle);
  const gallery=document.createElement("div");
  gallery.className="g c other-tile-grid";
- gallery.innerHTML=otherTileImages.map(item=>`<a class="card other-tile-card" data-wa="Hello AFRO GENERAL TRADING, I would like a price and availability for: ${item.name}. Quantity: "><span class="im"><img alt="${item.name}" loading="lazy" src="${item.src}"></span><span class="cap"><span><h3>${item.name}</h3><small>Ask for price</small></span><span class="ar">→</span></span></a>`).join("");
+ gallery.hidden=true;
+ // Only the 29 newly added tile images belong in the Others album.
+ gallery.innerHTML=otherTileImages.slice(0,29).map(item=>`<a class="card other-tile-card" data-wa="Hello AFRO GENERAL TRADING, I would like a price and availability for: ${item.name}. Quantity: "><span class="im"><img alt="${item.name}" loading="lazy" src="${item.src}"></span><span class="cap"><span><h3>${item.name}</h3><small>Ask for price</small></span><span class="ar">→</span></span></a>`).join("");
  othersContainer.appendChild(gallery);
+ toggle.addEventListener("click",()=>{
+  const isOpen=toggle.getAttribute("aria-expanded")==="true";
+  toggle.setAttribute("aria-expanded",String(!isOpen));
+  gallery.hidden=isOpen;
+ });
 }
 
 const IMG_TR='<img alt="Turkish sanitary ware" loading="lazy" src="ASSET_REF_74">',IMG_GE='<img alt="German sanitary ware" loading="lazy" src="ASSET_REF_75">',IMG_CH='<img alt="Chinese sanitary ware" loading="lazy" src="ASSET_REF_76">',IMG_NI='<img alt="Nigerian sanitary ware" loading="lazy" src="ASSET_REF_77">';
