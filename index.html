@@ -410,6 +410,8 @@ const otherCategoryCard=[...document.querySelectorAll("#tile-grid .card")].find(
 if(otherCategoryCard){
  const othersContainer=document.createElement("div");
  othersContainer.className=otherCategoryCard.className+" others-category-card";
+ // Use a DIV wrapper, not an anchor: the gallery contains its own product links.
+ // Nested anchors are invalid HTML and browsers move the tile links outside the Others card.
  othersContainer.innerHTML=otherCategoryCard.innerHTML;
  otherCategoryCard.replaceWith(othersContainer);
  const gallery=document.createElement("div");
