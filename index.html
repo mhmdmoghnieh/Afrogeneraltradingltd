@@ -421,6 +421,9 @@ document.getElementById("san-grid").innerHTML=[
  card("Geberit","View products","",'<span class="w1">GEBERIT</span>',"brandcard","Geberit"),
  card("Hansgrohe","View products","",'<span class="w2">hansgrohe</span>',"brandcard","Hansgrohe")].join("");
 
+// Give every Ask for Price card a real WhatsApp destination. Image clicks are handled separately by the image viewer.
+document.querySelectorAll("a[data-wa]").forEach(a=>{a.href=wa(a.dataset.wa);a.target="_blank";a.rel="noopener noreferrer";});
+
 const imageViewer=document.getElementById("image-viewer"),viewerImg=document.getElementById("image-viewer-img");
 const closeImageViewer=()=>{imageViewer.classList.remove("open");viewerImg.removeAttribute("src");document.body.style.overflow=""};
 imageViewer.querySelector(".viewer-close").addEventListener("click",closeImageViewer);
@@ -429,8 +432,6 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&imageViewer.classLi
 document.addEventListener("click",e=>{
  const image=e.target.closest(".card .im img");
  if(image){e.preventDefault();e.stopPropagation();viewerImg.src=image.currentSrc||image.src;viewerImg.alt=image.alt||"Product image";imageViewer.classList.add("open");document.body.style.overflow="hidden";return}
- const a=e.target.closest("[data-wa]");
- if(a){e.preventDefault();window.open(wa(a.dataset.wa),"_blank","noopener")}
 });
 const mn=document.getElementById("mnav"),b=document.getElementById("burger");
 b.onclick=()=>{const o=mn.classList.toggle("open");b.setAttribute("aria-expanded",o)};
