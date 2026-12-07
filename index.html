@@ -235,11 +235,11 @@ nav ul{gap:24px}
    <span><svg viewBox="0 0 24 24"><path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.500"/></svg>Nigeria</span>
    <a class="quote" href="#contact">Get a quote</a>
   </div>
-  <nav aria-label="Main"><ul><li><a class="on" href="#home">Home</a></li><li><a href="#about">About us</a></li><li><a href="#products">Products</a></li><li><a href="#materials">Materials</a></li><li><a href="#brands">Brands</a></li><li><a href="#supplier">Supplier partnership</a></li><li><a href="#contact">Contact us</a></li></ul></nav>
+  <nav aria-label="Main"><ul><li><a class="on" href="#home">Home</a></li><li><a href="#about">About us</a></li><li><a href="#products">Products</a></li><li><a href="#tiles">Catalogue</a></li><li><a href="#materials">Materials</a></li><li><a href="#brands">Brands</a></li><li><a href="#supplier">Supplier partnership</a></li><li><a href="#contact">Contact us</a></li></ul></nav>
  </div>
  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
 </div>
-<nav class="m" id="mnav" aria-label="Mobile"><ul><li><a href="#home">Home</a></li><li><a href="#about">About us</a></li><li><a href="#products">Products</a></li><li><a href="#materials">Materials</a></li><li><a href="#brands">Brands</a></li><li><a href="#supplier">Supplier partnership</a></li><li><a href="#contact">Contact us</a></li></ul><a class="quote" href="#contact">Get a quote</a></nav>
+<nav class="m" id="mnav" aria-label="Mobile"><ul><li><a href="#home">Home</a></li><li><a href="#about">About us</a></li><li><a href="#products">Products</a></li><li><a href="#tiles">Catalogue</a></li><li><a href="#materials">Materials</a></li><li><a href="#brands">Brands</a></li><li><a href="#supplier">Supplier partnership</a></li><li><a href="#contact">Contact us</a></li></ul><a class="quote" href="#contact">Get a quote</a></nav>
 </header>
 
 <main id="home">
@@ -290,6 +290,7 @@ nav ul{gap:24px}
   <a class="card" data-wa="Hello AFRO GENERAL TRADING, I would like to ask about Nigerian Granite: types available, price and quantity."><span class="im tx3"><img alt="Nigerian granite countertop" loading="lazy" src="ASSET_REF_2"></span><span class="cap"><span><h3>Nigerian granite</h3><small>Durable and elegant natural granite from Nigeria</small></span><span class="ar">→</span></span></a>
  
  <a class="card" href="#materials"><span class="im tx2"><img alt="Premium display of building materials including cement, steel, PVC pipes, paint and concrete blocks" loading="lazy" src="ASSET_REF_3"></span><span class="cap"><span><h3>Building materials</h3><small>Cement, paint, pipes, water tanks, iron and concrete</small></span><span class="ar">→</span></span></a>
+  <a class="card" href="stones-bricks.html"><span class="im tx3"><img alt="Natural stones and decorative brick cladding" loading="lazy" src="ASSET_REF_78"></span><span class="cap"><span><h3>Stones &amp; Bricks</h3><small>Natural stones, decorative cladding and bricks</small></span><span class="ar">→</span></span></a>
  </div>
 
  <h3 class="sub" id="tiles">Tiles categories</h3>
@@ -345,7 +346,8 @@ const wa=t=>"https://wa.me/"+WA+"?text="+encodeURIComponent(t);
 const q=n=>`Hello AFRO GENERAL TRADING, I would like a price and availability for: ${n}. Quantity: `;
 const m=(id,vb)=>`<svg viewBox="${vb||"0 0 120 80"}" preserveAspectRatio="xMidYMid meet" fill="none" stroke="#c9a24a" stroke-width="1.5" stroke-linejoin="round" style="padding:12%"><use href="#${id}"/></svg>`;
 const IMG_NG='<img alt="Nigerian tiles" loading="lazy" src="ASSET_REF_14">',IMG_IT='<img alt="Italian tiles" loading="lazy" src="ASSET_REF_15">',IMG_SP='<img alt="Spanish tiles" loading="lazy" src="ASSET_REF_16">',IMG_IN='<img alt="Indian tiles" loading="lazy" src="ASSET_REF_17">',IMG_RO='<img alt="Royal tiles" loading="lazy" src="ASSET_REF_18">',IMG_OT='<img alt="Other tiles: garden, pool and kitchen" loading="lazy" src="ASSET_REF_19">';
-const tiles=[["India","Indian tiles","m-in",IMG_IN],["Nigerian","Nigerian tiles","m-ng",IMG_NG],["Royal","Royal tiles","m-ro",IMG_RO],["Spain","Spanish tiles","m-sp",IMG_SP],["Italy","Italian tiles","m-it",IMG_IT],["Others","Other origins","m-ot",IMG_OT]];
+const IMG_SB='<img alt="Stones and bricks" loading="lazy" src="ASSET_REF_78">';
+const tiles=[["India","Indian tiles","m-in",IMG_IN],["Nigerian","Nigerian tiles","m-ng",IMG_NG],["Royal","Royal tiles","m-ro",IMG_RO],["Spain","Spanish tiles","m-sp",IMG_SP],["Italy","Italian tiles","m-it",IMG_IT],["Others","Other origins","m-ot",IMG_OT],["Stones & Bricks","Natural and decorative stone cladding","m-sb",IMG_SB]];
 const card=(n,s,c,svg,brand,full)=>`<a class="card ${brand||""}" data-wa="${q(full)}"><span class="im ${c}">${svg}</span><span class="cap"><span><h3>${n}</h3><small>${s}</small></span><span class="ar">→</span></span></a>`;
 document.getElementById("tile-grid").innerHTML=tiles.map(t=>card(t[0],"View products",t[2],t[3],"",t[1])).join("");
 const otherTileImages=[
@@ -410,6 +412,8 @@ if(otherCategoryCard){
  otherCategoryCard.removeAttribute("data-wa");
  otherCategoryCard.setAttribute("aria-label","View the Others tile gallery");
 }
+const stonesCategoryCard=[...document.querySelectorAll("#tile-grid .card")].find(a=>a.querySelector("h3")?.textContent.trim()==="Stones & Bricks");
+if(stonesCategoryCard){stonesCategoryCard.href="stones-bricks.html";stonesCategoryCard.removeAttribute("data-wa");stonesCategoryCard.setAttribute("aria-label","View the Stones & Bricks gallery");}
 
 const IMG_TR='<img alt="Turkish sanitary ware" loading="lazy" src="ASSET_REF_74">',IMG_GE='<img alt="German sanitary ware" loading="lazy" src="ASSET_REF_75">',IMG_CH='<img alt="Chinese sanitary ware" loading="lazy" src="ASSET_REF_76">',IMG_NI='<img alt="Nigerian sanitary ware" loading="lazy" src="ASSET_REF_77">';
 const sv=id=>`<svg viewBox="0 0 200 120" preserveAspectRatio="xMidYMid meet" fill="none" stroke="#e6e1d4" stroke-width="1.8" style="padding:12%;opacity:.8"><use href="#${id}"/></svg>`;
@@ -440,7 +444,7 @@ if(INSTAGRAM_URL){const g=document.getElementById("ig");g.href=INSTAGRAM_URL;g.h
 document.getElementById("yr").textContent=new Date().getFullYear();
 </script>
 
-<script>(async()=>{try{const all={};for(let i=1;i<=10;i++){const p=String(i).padStart(2,"0");const r=await fetch("https://raw.githubusercontent.com/mhmdmoghnieh/Afrogeneraltradingltd/main/assets/image-data/part-"+p+".json");if(!r.ok)throw new Error("Image pack unavailable");Object.assign(all,await r.json());}document.querySelectorAll('img[src^="ASSET_REF_"]').forEach(img=>{const b=all[img.getAttribute("src")];if(b)img.src="data:image/jpeg;base64,"+b;});}catch(e){console.error("Catalogue images could not be loaded",e);}})();</script>
+<script>(async()=>{try{const all={};for(let i=1;i<=11;i++){const p=String(i).padStart(2,"0");const r=await fetch("https://raw.githubusercontent.com/mhmdmoghnieh/Afrogeneraltradingltd/main/assets/image-data/part-"+p+".json");if(!r.ok)throw new Error("Image pack unavailable");Object.assign(all,await r.json());}document.querySelectorAll('img[src^="ASSET_REF_"]').forEach(img=>{const b=all[img.getAttribute("src")];if(b)img.src="data:image/jpeg;base64,"+b;});}catch(e){console.error("Catalogue images could not be loaded",e);}})();</script>
 
 <div class="image-viewer" id="image-viewer" role="dialog" aria-modal="true" aria-label="Product image preview">
   <button class="viewer-close" type="button" aria-label="Close image preview">&times;</button>
