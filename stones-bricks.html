@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#050505">
+<title>Stones &amp; Bricks | AFRO GENERAL TRADING LTD</title><meta name="description" content="Natural stones, decorative stones and cladding bricks from AFRO GENERAL TRADING LTD.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#060606;--panel:#0d0d0c;--line:#382d18;--gold:#c9a24a;--gold2:#e6c56f;--white:#f4f1ea;--muted:#aaa394;--sans:"Manrope",system-ui,Arial,sans-serif;--serif:"Cormorant Garamond",Georgia,serif;box-sizing:border-box}*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--white);font:400 15px/1.6 var(--sans)}a{color:inherit;text-decoration:none}.wrap{width:min(1400px,100% - 36px);margin:auto}
+header{position:sticky;top:0;z-index:10;background:rgba(5,5,5,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}.head{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{color:var(--gold2);font:700 27px/1 var(--serif);letter-spacing:.06em}.brand small{display:block;color:var(--white);font:700 10px var(--sans);letter-spacing:.14em;margin-top:5px}
+.back{border:1px solid var(--gold);padding:10px 16px;color:var(--gold2);font-size:12px;font-weight:700}
+.hero{position:relative;min-height:205px;display:flex;align-items:center;overflow:hidden;border-bottom:1px solid var(--gold)}.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35}.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#050505 0%,rgba(5,5,5,.88) 45%,rgba(5,5,5,.18) 100%)}
+.hero-content{position:relative;z-index:1;padding:34px 0}.eyebrow{color:var(--gold2);font-size:11px;letter-spacing:.16em;text-transform:uppercase}h1{font:600 clamp(38px,6vw,62px)/1 var(--serif);color:var(--gold2);margin:7px 0 8px}.intro{color:#ded8ca;max-width:650px}
+.breadcrumb{padding:18px 0;color:var(--muted);font-size:12px}.breadcrumb a{color:var(--gold2)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding-bottom:60px}
+.card{min-width:0;border:1px solid var(--line);background:var(--panel);overflow:hidden;transition:border-color .2s,transform .2s}.card:hover{border-color:var(--gold);transform:translateY(-2px)}
+.photo{display:block;width:100%;aspect-ratio:4/3;background:#111;overflow:hidden;cursor:zoom-in}.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.info{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px}.name{font:600 17px var(--serif)}.code{font-size:10px;color:var(--gold2);letter-spacing:.1em}
+.ask{display:flex;align-items:center;justify-content:center;min-height:39px;margin:0 11px 11px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#100b01;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:11px}.viewer{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.94);display:none;align-items:center;justify-content:center;padding:24px}.viewer.open{display:flex}.viewer img{max-width:94vw;max-height:88vh;object-fit:contain}.close{position:absolute;top:14px;right:18px;border:1px solid var(--gold);background:#080808;color:var(--gold2);font-size:28px;width:44px;height:44px;cursor:pointer}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}}@media(min-width:1000px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}}@media(max-width:520px){.brand{font-size:21px}.back{padding:9px 11px;font-size:10px}.head{min-height:68px}}
+</style></head><body>
+<header><div class="wrap head"><a class="brand" href="index.html">AFRO <small>GENERAL TRADING LTD</small></a><a class="back" href="index.html#tiles">← Back to Catalogue</a></div></header>
+<section class="hero"><img id="hero-image" alt=""><div class="wrap hero-content"><p class="eyebrow">AFRO GENERAL TRADING LTD · PRODUCT COLLECTION</p><h1>Stones &amp; Bricks</h1><p class="intro">Natural stones, decorative wall cladding and brick finishes for distinctive interior and exterior spaces.</p></div></section>
+<main class="wrap"><div class="breadcrumb"><a href="index.html">Home</a> &nbsp;›&nbsp; <a href="index.html#tiles">Catalogue</a> &nbsp;›&nbsp; Stones &amp; Bricks</div><div class="grid" id="gallery"></div></main>
+<footer><div class="wrap">© <span id="year"></span> AFRO GENERAL TRADING LTD. All rights reserved.</div></footer>
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Full product image"><button class="close" id="close" aria-label="Close">&times;</button><img id="viewer-image" alt=""></div>
+<script>
+const WA="2349032222555",products=Array.from({length:18},(_,i)=>({name:"Stones & Bricks Design "+String(i+1).padStart(2,"0"),ref:"ASSET_REF_"+(78+i)}));
+const gallery=document.getElementById("gallery"),viewer=document.getElementById("viewer"),viewerImage=document.getElementById("viewer-image");
+gallery.innerHTML=products.map((p,i)=>{const msg="Hello AFRO GENERAL TRADING, I would like to ask for the price and availability of "+p.name+". Please share the price and details.";return '<article class="card"><div class="photo" data-ref="'+p.ref+'" role="button" tabindex="0" aria-label="View '+p.name+'"><img loading="lazy" alt="'+p.name+'" data-ref="'+p.ref+'"></div><div class="info"><span class="name">'+p.name+'</span><span class="code">SB-'+String(i+1).padStart(2,"0")+'</span></div><a class="ask" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+encodeURIComponent(msg)+'">WhatsApp · Ask for Price</a></article>'}).join("");
+function showImage(ref){const img=document.querySelector('img[data-ref="'+ref+'"]');if(img&&img.src){viewerImage.src=img.src;viewerImage.alt=img.alt;viewer.classList.add("open");document.body.style.overflow="hidden"}}
+gallery.addEventListener("click",e=>{const photo=e.target.closest(".photo");if(photo)showImage(photo.dataset.ref)});
+gallery.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("photo")){e.preventDefault();showImage(e.target.dataset.ref)}});
+function closeViewer(){viewer.classList.remove("open");viewerImage.removeAttribute("src");document.body.style.overflow=""}
+document.getElementById("close").addEventListener("click",closeViewer);viewer.addEventListener("click",e=>{if(e.target===viewer)closeViewer()});document.addEventListener("keydown",e=>{if(e.key==="Escape")closeViewer()});
+document.getElementById("year").textContent=new Date().getFullYear();
+(async()=>{try{const r=await fetch("https://raw.githubusercontent.com/mhmdmoghnieh/Afrogeneraltradingltd/main/assets/image-data/part-11.json");if(!r.ok)throw new Error("Image pack unavailable");const all=await r.json();document.querySelectorAll('[data-ref]').forEach(el=>{const b=all[el.dataset.ref];if(b){if(el.tagName==="IMG")el.src="data:image/jpeg;base64,"+b;else{const im=el.querySelector("img");if(im)im.src="data:image/jpeg;base64,"+b;}}});const hero=all.ASSET_REF_78;if(hero)document.getElementById("hero-image").src="data:image/jpeg;base64,"+hero;}catch(e){console.error("Stones & Bricks images could not be loaded",e)}})();
+</script></body></html>
